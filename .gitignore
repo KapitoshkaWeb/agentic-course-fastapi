@@ -1,0 +1,25 @@
+# Секреты
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Личные настройки Claude Code
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/

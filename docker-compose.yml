@@ -1,0 +1,42 @@
+# Единственное описание контейнера: его использует и VS Code (.devcontainer/devcontainer.json),
+# и запуск без VS Code (make up). Поэтому имена образа, контейнера и томов всегда одинаковые.
+name: agentic-course-fastapi
+
+services:
+  claude:
+    image: agentic-course-fastapi:dev
+    container_name: agentic-course-fastapi
+    hostname: agentic-course-fastapi
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+      args:
+        TZ: Europe/Kyiv
+        CLAUDE_CODE_VERSION: stable
+    user: python
+    working_dir: /workspace
+    init: true
+    # Нужны файрволу (iptables)
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    # Нужны песочнице Claude Code (bwrap) внутри Docker, как в course-main
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+    volumes:
+      - .:/workspace
+      - claude-config:/home/python/.claude
+      - bash-history:/commandhistory
+    environment:
+      CLAUDE_CONFIG_DIR: /home/python/.claude
+      EDITOR: code --wait
+    # Сначала файрвол. Если он не поднялся, контейнер останавливается, а не работает с открытой сетью.
+    command: ["bash", "-c", "sudo /usr/local/bin/init-firewall.sh && exec sleep infinity"]
+    mem_limit: 4g
+
+volumes:
+  claude-config:
+    name: agentic-course-fastapi-claude-config
+  bash-history:
+    name: agentic-course-fastapi-bash-history
