@@ -31,3 +31,4 @@
 
 - Контейнер сразу остановился: `docker logs agentic-course-fastapi`.
 - Разрешённый сайт перестал открываться: `sudo /usr/local/bin/init-firewall.sh`.
+
